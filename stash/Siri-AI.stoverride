@@ -1,0 +1,24 @@
+name: "Siri AI 連線測試"
+desc: "規則模式下，先在「Siri AI 節點」選好節點，再將「Siri AI 路線」由 DIRECT 切到「Siri AI 節點」。停用這份覆寫即可還原。"
+
+# 使用目前配置中的節點。沒有內建伺服器、遠端腳本或憑證。
+# 分開兩個選單，讓直連選項不受不同版本 include-all 行為的影響。
+proxy-groups:
+  - name: "Siri AI 路線"
+    type: select
+    proxies:
+      - DIRECT
+      - "Siri AI 節點"
+  - name: "Siri AI 節點"
+    type: select
+    include-all: true
+
+# 依據 https://support.apple.com/zh-cn/101555
+# Siri 與聽寫。smoot 也供 Spotlight 和 Safari 等的部分搜尋服務使用。
+rules:
+  - DOMAIN,guzzoni.apple.com,Siri AI 路線
+  - DOMAIN-SUFFIX,smoot.apple.com,Siri AI 路線
+  # Apple 私密雲端運算（PCC），節點宜支援 TCP 及 UDP 443。
+  - DOMAIN,apple-relay.cloudflare.com,Siri AI 路線
+  - DOMAIN,apple-relay.fastly-edge.com,Siri AI 路線
+  - DOMAIN,cp4.cloudflare.com,Siri AI 路線
