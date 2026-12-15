@@ -1,24 +1,19 @@
-name: "Siri AI 連線測試"
-desc: "規則模式下，先在「Siri AI 節點」選好節點，再將「Siri AI 路線」由 DIRECT 切到「Siri AI 節點」。停用這份覆寫即可還原。"
+name: "Siri AI 分流 V2"
+desc: "停用舊版，將此檔移至啟用的覆寫清單最下方。使用規則模式，在「Siri AI V2」選定支援 TCP 和 UDP 的節點。重新連線後查看「活躍連線」。"
 
-# 使用目前配置中的節點。沒有內建伺服器、遠端腳本或憑證。
-# 分開兩個選單，讓直連選項不受不同版本 include-all 行為的影響。
+# 只引用現有節點，不寫入節點網址、密碼或訂閱資訊。
 proxy-groups:
-  - name: "Siri AI 路線"
-    type: select
-    proxies:
-      - DIRECT
-      - "Siri AI 節點"
-  - name: "Siri AI 節點"
+  - name: "Siri AI V2"
     type: select
     include-all: true
 
-# 依據 https://support.apple.com/zh-cn/101555
-# Siri 與聽寫。smoot 也供 Spotlight 和 Safari 等的部分搜尋服務使用。
+# 保留原設定，將下列五條完整網域規則加入最前面。
+# 覆寫檔依清單順序合併。若有其他覆寫也會新增規則，請將本檔排在它們之後。
 rules:
-  - DOMAIN,guzzoni.apple.com,Siri AI 路線
-  - DOMAIN-SUFFIX,smoot.apple.com,Siri AI 路線
-  # Apple 私密雲端運算（PCC），節點宜支援 TCP 及 UDP 443。
-  - DOMAIN,apple-relay.cloudflare.com,Siri AI 路線
-  - DOMAIN,apple-relay.fastly-edge.com,Siri AI 路線
-  - DOMAIN,cp4.cloudflare.com,Siri AI 路線
+  # Siri 和聽寫
+  - DOMAIN,guzzoni.apple.com,Siri AI V2
+  - DOMAIN,api-siri-prod.apple.com,Siri AI V2
+  # Apple 私密雲端運算，包含 TCP 與 UDP 連線
+  - DOMAIN,apple-relay.fastly-edge.com,Siri AI V2
+  - DOMAIN,apple-relay.cloudflare.com,Siri AI V2
+  - DOMAIN,cp4.cloudflare.com,Siri AI V2
