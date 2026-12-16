@@ -1,0 +1,31 @@
+name: "Apple 智能 / ChatGPT 防锁区"
+desc: "規則模式。在「AI固定出口」選日本、美國、新加坡或韓國節點（勿用香港）。啟用後排在覆寫清單最下方。若仍提示地區不可用，飛行模式開關 10 秒或將 Siri 定位設為永不。"
+
+# 只引用現有節點，不寫入節點網址、密碼或訂閱資訊。
+proxy-groups:
+  - name: "AI固定出口"
+    type: select
+    include-all: true
+
+# 置頂分流：地區判定、PCC 中繼、ChatGPT 擴展。
+# 覆寫依清單順序合併；請把本檔排在其他覆寫之後。
+rules:
+  # 地區判定（iOS 會快取結果）
+  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
+  # Apple 私密雲端運算 / 登入中繼（需 TCP 與 UDP 443）
+  - DOMAIN-SUFFIX,apple-relay.apple.com,AI固定出口
+  - DOMAIN,apple-relay.cloudflare.com,AI固定出口
+  - DOMAIN,apple-relay.fastly-edge.com,AI固定出口
+  - DOMAIN,cp4.cloudflare.com,AI固定出口
+  - DOMAIN,apple-relay.mask.apple-dns.net,AI固定出口
+  - DOMAIN,mask-api.icloud.com,AI固定出口
+  - DOMAIN,mask.icloud.com,AI固定出口
+  - DOMAIN,mask-h2.icloud.com,AI固定出口
+  # 帳戶與設定相關
+  - DOMAIN,setup.icloud.com,AI固定出口
+  - DOMAIN,gsa.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,acsegateway.icloud.com,AI固定出口
+  # ChatGPT 擴展
+  - DOMAIN-SUFFIX,chatgpt.com,AI固定出口
+  - DOMAIN-SUFFIX,openai.com,AI固定出口
+  - DOMAIN-SUFFIX,oaistatic.com,AI固定出口
