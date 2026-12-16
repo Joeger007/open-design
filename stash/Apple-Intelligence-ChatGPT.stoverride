@@ -1,0 +1,52 @@
+name: "Apple 智能 / ChatGPT 防锁区"
+desc: "启用后放覆写最下方并更新。会替换当前分流规则：国内直连，其余与 Apple AI / ChatGPT 走「AI固定出口」。在该组选美国/日本/新加坡/韩国节点（勿用香港，需 UDP）。停用本覆写即恢复塔台原规则。"
+
+proxy-groups: #!append
+  - name: "AI固定出口"
+    type: select
+    include-all: true
+
+rule-providers:
+  apple-ai-force:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 3600
+    url: "https://raw.githubusercontent.com/Joeger007/open-design/cursor/siri-ai-stash-override-babd/stash/apple-ai-force.yaml"
+    path: ./ruleset/apple-ai-force.yaml
+
+dns:
+  fake-ip-filter:
+    - "gspe1-ssl.ls.apple.com"
+    - "+.ls.apple.com"
+    - "api-siri-prod.apple.com"
+    - "+.issuer.apple.com"
+    - "+.ropes.apple.com"
+    - "mask-api.icloud.com"
+    - "mask.icloud.com"
+    - "mask-h2.icloud.com"
+    - "+.apple-relay.apple.com"
+    - "+.apple-relay.cloudflare.com"
+    - "+.apple-relay.fastly-edge.com"
+    - "+.apple-relay.akamaized.net"
+    - "+.chatgpt.com"
+    - "+.openai.com"
+
+# 整表替换：去掉塔台里 DOMAIN-SUFFIX → DIRECT 对 apple-relay / gspe1 的抢行。
+rules: #!replace
+  - RULE-SET,apple-ai-force,AI固定出口
+  - DOMAIN-KEYWORD,apple-relay,AI固定出口
+  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
+  - DOMAIN,api-siri-prod.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,chatgpt.com,AI固定出口
+  - DOMAIN-SUFFIX,openai.com,AI固定出口
+  - DOMAIN-SUFFIX,oaistatic.com,AI固定出口
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI固定出口
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,AI固定出口
