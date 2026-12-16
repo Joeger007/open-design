@@ -1,11 +1,19 @@
 name: "Apple 智能 / ChatGPT 防锁区"
-desc: "規則模式。在「AI固定出口」選美國/日本/新加坡/韓國（勿用香港，需 UDP）。啟用後放覆寫清單最下方並更新。活躍連接裡 apple-relay / api-siri-prod 應顯示「AI固定出口」或美國節點，而不是 DIRECT。"
+desc: "規則模式。更新後放覆寫最下方。在「AI固定出口」選美/日/新/韓（勿用香港，需 UDP）。活躍連接裡 gspe1-ssl 與 apple-relay 必須不是 DIRECT；若仍是 DOMAIN-SUFFIX→DIRECT，到配置裡把這兩條 DIRECT 改成「AI固定出口」。"
 
-# 只引用現有節點，不寫入節點網址、密碼或訂閱資訊。
 proxy-groups: #!append
   - name: "AI固定出口"
     type: select
     include-all: true
+
+rule-providers:
+  apple-ai-force:
+    type: http
+    behavior: classical
+    format: yaml
+    interval: 3600
+    url: "https://raw.githubusercontent.com/Joeger007/open-design/cursor/siri-ai-stash-override-babd/stash/apple-ai-force.yaml"
+    path: ./ruleset/apple-ai-force.yaml
 
 dns:
   fake-ip-filter:
@@ -24,37 +32,27 @@ dns:
     - "+.chatgpt.com"
     - "+.openai.com"
 
-# 不用與訂閱裡「Apple 直連」相同的 DOMAIN-SUFFIX 寫法，避免同型規則被蓋掉。
-# 改用 DOMAIN / DOMAIN-KEYWORD，並置於最前。
+# RULE-SET 置頂，避開訂閱裡同名 DOMAIN-SUFFIX,DIRECT 搶行。
 rules:
-  # —— 最先：PCC / apple-relay（截圖裡仍被 DIRECT 的那條）——
+  - RULE-SET,apple-ai-force,AI固定出口
   - DOMAIN-KEYWORD,apple-relay,AI固定出口
   - DOMAIN,apple-relay.fastly-edge.com,AI固定出口
   - DOMAIN,apple-relay.cloudflare.com,AI固定出口
   - DOMAIN,apple-relay.apple.com,AI固定出口
   - DOMAIN,apple-relay.akamaized.net,AI固定出口
-  - DOMAIN,apple-relay.mask.apple-dns.net,AI固定出口
   - DOMAIN,cp4.cloudflare.com,AI固定出口
-  - DOMAIN,apple-carry-relay.cloudflare.com,AI固定出口
-  # —— 地區判定 ——
   - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
   - DOMAIN-KEYWORD,ssl.ls.apple,AI固定出口
-  - DOMAIN,gs-loc-cn.apple.com,AI固定出口
-  # —— Siri / PCC 令牌 ——
   - DOMAIN,api-siri-prod.apple.com,AI固定出口
   - DOMAIN-KEYWORD,issuer.apple,AI固定出口
   - DOMAIN,ropes.apple.com,AI固定出口
   - DOMAIN,mask-api.icloud.com,AI固定出口
   - DOMAIN,mask.icloud.com,AI固定出口
   - DOMAIN,mask-h2.icloud.com,AI固定出口
-  # —— 帳戶 ——
   - DOMAIN,setup.icloud.com,AI固定出口
   - DOMAIN,gateway.icloud.com,AI固定出口
   - DOMAIN,gsa.apple.com,AI固定出口
   - DOMAIN,smp-device-content.apple.com,AI固定出口
-  - DOMAIN-KEYWORD,acsegateway.icloud,AI固定出口
-  # —— ChatGPT ——
   - DOMAIN-KEYWORD,chatgpt,AI固定出口
   - DOMAIN-KEYWORD,openai,AI固定出口
   - DOMAIN-KEYWORD,oaistatic,AI固定出口
-  - DOMAIN-KEYWORD,oaiusercontent,AI固定出口
