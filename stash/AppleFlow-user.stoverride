@@ -1,0 +1,117 @@
+name: "AppleFlow 可用版"
+desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。已把 PROXY 换成可选节点组，并用整表替换避免塔台 DIRECT 抢行。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。停用即恢复塔台原规则。"
+
+proxy-groups: #!append
+  - name: "AI固定出口"
+    type: select
+    include-all: true
+
+dns:
+  fake-ip-filter:
+    - "guzzoni.apple.com"
+    - "+.guzzoni.apple.com"
+    - "+.siri.apple.com"
+    - "dejavu.apple.com"
+    - "sequoia.apple.com"
+    - "+.smoot.apple.com"
+    - "+.push.apple.com"
+    - "gspe1-ssl.ls.apple.com"
+    - "+.ls.apple.com"
+    - "api-siri-prod.apple.com"
+    - "+.issuer.apple.com"
+    - "+.ropes.apple.com"
+    - "mask-api.icloud.com"
+    - "mask-api.fe2.apple-dns.net"
+    - "mask.icloud.com"
+    - "mask-h2.icloud.com"
+    - "+.app.apple.com"
+    - "apple-relay.apple.com"
+    - "+.apple-relay.apple.com"
+    - "apple-relay.mask.apple-dns.net"
+    - "+.apple-relay.cloudflare.com"
+    - "apple-carry-relay.cloudflare.com"
+    - "+.apple-relay.fastly-edge.com"
+    - "+.apple-relay.akamaized.net"
+    - "cp4.cloudflare.com"
+    - "+.acsegateway.icloud.com"
+    - "gateway.icloud.com"
+    - "bag.itunes.apple.com"
+    - "+.chatgpt.com"
+    - "+.openai.com"
+    - "+.oaistatic.com"
+
+# 整表替换：塔台里 Apple DIRECT 规则曾压过普通前置覆写。
+rules: #!replace
+  # 1. 中文 Siri / 来电筛选直连（AppleFlow）
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+
+  # 2. Apple 智能 PCC 与地区准入（AppleFlow + 实测补全域名）
+  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ls.apple.com,AI固定出口
+  - DOMAIN,api-siri-prod.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,smp-device-content.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,issuer.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ropes.apple.com,AI固定出口
+  - DOMAIN,mask-api.icloud.com,AI固定出口
+  - DOMAIN,mask-api.fe2.apple-dns.net,AI固定出口
+  - DOMAIN,mask.icloud.com,AI固定出口
+  - DOMAIN,mask-h2.icloud.com,AI固定出口
+  - DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,app.apple.com,AI固定出口
+  - DOMAIN,apple-relay.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.apple.com,AI固定出口
+  - DOMAIN,apple-relay.mask.apple-dns.net,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com,AI固定出口
+  - DOMAIN,apple-carry-relay.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net,AI固定出口
+  - DOMAIN-KEYWORD,apple-relay,AI固定出口
+  - DOMAIN-SUFFIX,cp4.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,acsegateway.icloud.com,AI固定出口
+  - DOMAIN,gateway.icloud.com,AI固定出口
+  - DOMAIN,bag.itunes.apple.com,AI固定出口
+  - DOMAIN,setup.icloud.com,AI固定出口
+  - DOMAIN,gsa.apple.com,AI固定出口
+
+  # 3. ChatGPT 与其它 AI（AppleFlow）
+  - DOMAIN-SUFFIX,openai.com,AI固定出口
+  - DOMAIN-SUFFIX,chatgpt.com,AI固定出口
+  - DOMAIN-SUFFIX,chat.com,AI固定出口
+  - DOMAIN-SUFFIX,sora.com,AI固定出口
+  - DOMAIN-SUFFIX,oaistatic.com,AI固定出口
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI固定出口
+  - DOMAIN-SUFFIX,oaistatsig.com,AI固定出口
+  - DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net,AI固定出口
+  - DOMAIN,openai-api.arkoselabs.com,AI固定出口
+  - DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI固定出口
+  - DOMAIN-SUFFIX,host.livekit.cloud,AI固定出口
+  - DOMAIN-SUFFIX,turn.livekit.cloud,AI固定出口
+  - DOMAIN,lens.google.com,AI固定出口
+  - DOMAIN-SUFFIX,gemini.google.com,AI固定出口
+  - DOMAIN,gemini.gstatic.com,AI固定出口
+  - DOMAIN,generativelanguage.googleapis.com,AI固定出口
+  - DOMAIN,proactivebackend-pa.googleapis.com,AI固定出口
+  - DOMAIN,robinfrontend-pa.googleapis.com,AI固定出口
+  - DOMAIN,aistudio.google.com,AI固定出口
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,AI固定出口
+  - DOMAIN-SUFFIX,deepmind.google,AI固定出口
+  - DOMAIN-SUFFIX,anthropic.com,AI固定出口
+  - DOMAIN-SUFFIX,claude.ai,AI固定出口
+  - DOMAIN-SUFFIX,claude.com,AI固定出口
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI固定出口
+  - DOMAIN-SUFFIX,x.ai,AI固定出口
+  - DOMAIN-SUFFIX,grok.com,AI固定出口
+
+  # 4. 局域网与国内直连，其余走 AI固定出口
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,AI固定出口
