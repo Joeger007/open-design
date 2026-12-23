@@ -1,15 +1,43 @@
 name: "Apple Intelligence & ChatGPT"
-desc: "按帖子规则：优先代理 Apple 智能 PCC、隐私中继与 OpenAI。启用后放覆写最下方。在「AI固定出口」选台湾/美国/日本节点（勿用香港）。人在大陆时把 Siri 定位设为永不。"
+desc: "规则模式专用。启用后放覆写最下方并更新。在「AI固定出口」选台湾613等台/美/日节点（勿用香港，需 UDP）。国内直连，Apple 智能/ChatGPT 相关与其余海外走该组。停用本覆写即恢复塔台原规则。人在大陆时把 Siri 定位设为永不。"
 
-# 帖子写 PROXY，这里改成可选节点的策略组，方便直接选台湾节点。
 proxy-groups: #!append
   - name: "AI固定出口"
     type: select
     include-all: true
 
-# 规则按帖子原样（已去掉 X 自动加上的 http://）。
-# Stash 会把覆写 rules 插到订阅规则最前面。
-rules:
+dns:
+  fake-ip-filter:
+    - "gspe1-ssl.ls.apple.com"
+    - "+.ls.apple.com"
+    - "+.smoot.apple.com"
+    - "guzzoni.apple.com"
+    - "api-siri-prod.apple.com"
+    - "+.issuer.apple.com"
+    - "ropes.apple.com"
+    - "mask-api.icloud.com"
+    - "mask.icloud.com"
+    - "mask-h2.icloud.com"
+    - "mask.apple-dns.net"
+    - "mask-api.fe.apple-dns.net"
+    - "apple-relay.apple.com"
+    - "+.apple-relay.apple.com"
+    - "+.apple-relay.cloudflare.com"
+    - "+.apple-relay.fastly-edge.com"
+    - "cp4.cloudflare.com"
+    - "+.acsegateway.icloud.com"
+    - "gateway.icloud.com"
+    - "bag.itunes.apple.com"
+    - "+.chatgpt.com"
+    - "+.openai.com"
+    - "+.oaistatic.com"
+
+# 整表替换，避免塔台 DOMAIN-SUFFIX / RULE-SET → DIRECT 抢掉 Apple 智能域名。
+# 域名覆盖：帖子清单 + 小火箭代理模式实测出现的关键请求。
+rules: #!replace
+  # Apple 智能 / 地区 / PCC
+  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ls.apple.com,AI固定出口
   - DOMAIN-SUFFIX,issuer.apple.com,AI固定出口
   - DOMAIN,ropes.apple.com,AI固定出口
   - DOMAIN,mask.icloud.com,AI固定出口
@@ -17,13 +45,32 @@ rules:
   - DOMAIN,mask-api.icloud.com,AI固定出口
   - DOMAIN,mask.apple-dns.net,AI固定出口
   - DOMAIN,mask-api.fe.apple-dns.net,AI固定出口
-  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
   - DOMAIN,apple-relay.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.apple.com,AI固定出口
   - DOMAIN-SUFFIX,apple-relay.cloudflare.com,AI固定出口
   - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,AI固定出口
+  - DOMAIN-KEYWORD,apple-relay,AI固定出口
   - DOMAIN-SUFFIX,cp4.cloudflare.com,AI固定出口
   - DOMAIN-SUFFIX,guzzoni.apple.com,AI固定出口
   - DOMAIN-SUFFIX,smoot.apple.com,AI固定出口
+  - DOMAIN,api-siri-prod.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,acsegateway.icloud.com,AI固定出口
+  - DOMAIN,gateway.icloud.com,AI固定出口
+  - DOMAIN,bag.itunes.apple.com,AI固定出口
+  - DOMAIN,setup.icloud.com,AI固定出口
+  - DOMAIN,gsa.apple.com,AI固定出口
+  # ChatGPT / OpenAI
   - DOMAIN-SUFFIX,chatgpt.com,AI固定出口
   - DOMAIN-SUFFIX,openai.com,AI固定出口
   - DOMAIN-SUFFIX,oaistatic.com,AI固定出口
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI固定出口
+  - DOMAIN-SUFFIX,chat.com,AI固定出口
+  # 局域网与国内直连
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,AI固定出口
