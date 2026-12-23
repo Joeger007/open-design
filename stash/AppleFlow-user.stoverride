@@ -40,6 +40,7 @@ dns:
     - "+.chatgpt.com"
     - "+.openai.com"
     - "+.oaistatic.com"
+    - "tp1.hfdqcn.cn"
 
 # 整表替换：塔台里 Apple DIRECT 规则曾压过普通前置覆写。
 rules: #!replace
@@ -106,6 +107,9 @@ rules: #!replace
   - DOMAIN-SUFFIX,claudeusercontent.com,AI固定出口
   - DOMAIN-SUFFIX,x.ai,AI固定出口
   - DOMAIN-SUFFIX,grok.com,AI固定出口
+
+  # 用户指定：该域名走代理（需放在 GEOIP,CN 之前）
+  - DOMAIN,tp1.hfdqcn.cn,AI固定出口
 
   # 4. 局域网与国内直连，其余走 AI固定出口
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
