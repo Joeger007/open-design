@@ -1,10 +1,11 @@
 name: "AppleFlow 可用版"
-desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。已把 PROXY 换成可选节点组，并用整表替换避免塔台 DIRECT 抢行。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。停用即恢复塔台原规则。"
+desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。组内已排除香港节点。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。停用即恢复塔台原规则。"
 
 proxy-groups: #!append
   - name: "AI固定出口"
     type: select
     include-all: true
+    exclude-filter: "(?i)香港|港|Hong ?Kong|HKG|🇭🇰|\\bHK\\b"
 
 dns:
   fake-ip-filter:

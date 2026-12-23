@@ -1,10 +1,11 @@
 name: "Apple Intelligence & ChatGPT"
-desc: "规则模式专用。启用后放覆写最下方并更新。在「AI固定出口」选台湾613等台/美/日节点（勿用香港，需 UDP）。国内直连，Apple 智能/ChatGPT 相关与其余海外走该组。停用本覆写即恢复塔台原规则。人在大陆时把 Siri 定位设为永不。"
+desc: "规则模式专用。启用后放覆写最下方并更新。「AI固定出口」已排除香港；请选台湾613等台/美/日节点（需 UDP）。国内直连，Apple 智能/ChatGPT 相关与其余海外走该组。停用本覆写即恢复塔台原规则。人在大陆时把 Siri 定位设为永不。"
 
 proxy-groups: #!append
   - name: "AI固定出口"
     type: select
     include-all: true
+    exclude-filter: "(?i)香港|港|Hong ?Kong|HKG|🇭🇰|\\bHK\\b"
 
 dns:
   fake-ip-filter:
