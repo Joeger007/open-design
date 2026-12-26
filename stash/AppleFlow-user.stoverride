@@ -1,42 +1,11 @@
 name: "AppleFlow 可用版"
-desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。组内已排除香港节点。MitM 保持开启，仅排除 ChatGPT App 相关域名，避免证书固定报错。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。停用即恢复塔台原规则。"
+desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。组内已排除香港节点。不改 MitM，不整表替换规则。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。"
 
 proxy-groups: #!append
   - name: "AI固定出口"
     type: select
     include-all: true
     exclude-filter: "(?i)香港|港|Hong ?Kong|HKG|🇭🇰|\\bHK\\b"
-
-# MitM 继续可用。ChatGPT App 有证书固定，这些域名排除解密。
-# 排除规则优先；原配置里的 MitM 主机名会保留。
-http:
-  mitm:
-    - "-chatgpt.com:*"
-    - "-*.chatgpt.com:*"
-    - "-openai.com:*"
-    - "-*.openai.com:*"
-    - "-oaistatic.com:*"
-    - "-*.oaistatic.com:*"
-    - "-oaiusercontent.com:*"
-    - "-*.oaiusercontent.com:*"
-    - "-oaistatsig.com:*"
-    - "-*.oaistatsig.com:*"
-    - "-chat.com:*"
-    - "-*.chat.com:*"
-    - "-statsig.com:*"
-    - "-*.statsig.com:*"
-    - "-statsigapi.net:*"
-    - "-*.statsigapi.net:*"
-    - "-featuregates.org:*"
-    - "-featureassets.org:*"
-    - "-prodregistryv2.org:*"
-    - "-challenges.cloudflare.com:*"
-    - "-sentry.io:*"
-    - "-*.sentry.io:*"
-    - "-api.revenuecat.com:*"
-    - "-intercom.io:*"
-    - "-*.intercom.io:*"
-    - "-*.intercomcdn.com:*"
 
 dns:
   fake-ip-filter:
@@ -82,8 +51,8 @@ dns:
     - "+.sentry.io"
     - "api.revenuecat.com"
 
-# 整表替换：塔台里 Apple DIRECT 规则曾压过普通前置覆写。
-rules: #!replace
+# 只前置规则，保留塔台原规则。整表替换会导致 ChatGPT App 异常。
+rules:
   # 1. 中文 Siri / 来电筛选直连（AppleFlow）
   - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
   - DOMAIN-SUFFIX,siri.apple.com,DIRECT
@@ -161,13 +130,3 @@ rules: #!replace
   - DOMAIN-SUFFIX,claudeusercontent.com,AI固定出口
   - DOMAIN-SUFFIX,x.ai,AI固定出口
   - DOMAIN-SUFFIX,grok.com,AI固定出口
-
-  # 4. 局域网与国内直连，其余走 AI固定出口
-  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
-  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,224.0.0.0/4,DIRECT,no-resolve
-  - GEOIP,CN,DIRECT
-  - MATCH,AI固定出口
