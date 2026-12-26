@@ -1,5 +1,5 @@
 name: "AppleFlow 可用版"
-desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。组内已排除香港节点。已关闭 MitM，避免 ChatGPT App 证书固定报错。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。停用即恢复塔台原规则。"
+desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能/ChatGPT 走「AI固定出口」。组内已排除香港节点。MitM 保持开启，仅排除 ChatGPT App 相关域名，避免证书固定报错。规则模式启用，放覆写最下方；在「AI固定出口」选台湾613。停用即恢复塔台原规则。"
 
 proxy-groups: #!append
   - name: "AI固定出口"
@@ -7,10 +7,36 @@ proxy-groups: #!append
     include-all: true
     exclude-filter: "(?i)香港|港|Hong ?Kong|HKG|🇭🇰|\\bHK\\b"
 
-# ChatGPT App 有证书固定，MitM 解密会导致 DigiCert 证书错误。
+# MitM 继续可用。ChatGPT App 有证书固定，这些域名排除解密。
+# 排除规则优先；原配置里的 MitM 主机名会保留。
 http:
-  mitm: #!replace
-    - "mitm-disabled.invalid"
+  mitm:
+    - "-chatgpt.com:*"
+    - "-*.chatgpt.com:*"
+    - "-openai.com:*"
+    - "-*.openai.com:*"
+    - "-oaistatic.com:*"
+    - "-*.oaistatic.com:*"
+    - "-oaiusercontent.com:*"
+    - "-*.oaiusercontent.com:*"
+    - "-oaistatsig.com:*"
+    - "-*.oaistatsig.com:*"
+    - "-chat.com:*"
+    - "-*.chat.com:*"
+    - "-statsig.com:*"
+    - "-*.statsig.com:*"
+    - "-statsigapi.net:*"
+    - "-*.statsigapi.net:*"
+    - "-featuregates.org:*"
+    - "-featureassets.org:*"
+    - "-prodregistryv2.org:*"
+    - "-challenges.cloudflare.com:*"
+    - "-sentry.io:*"
+    - "-*.sentry.io:*"
+    - "-api.revenuecat.com:*"
+    - "-intercom.io:*"
+    - "-*.intercom.io:*"
+    - "-*.intercomcdn.com:*"
 
 dns:
   fake-ip-filter:
