@@ -1,0 +1,67 @@
+name: "AppleFlow 可用版"
+desc: "基于 AppleFlow：中文 Siri 直连，Apple 智能走「AI固定出口」。不改 DNS / MitM，不整表替换。ChatGPT App 相关域名不强制改道，避免再次无网络。规则模式启用后，在「AI固定出口」选台湾613。"
+
+proxy-groups: #!append
+  - name: "AI固定出口"
+    type: select
+    include-all: true
+    exclude-filter: "(?i)香港|港|Hong ?Kong|HKG|🇭🇰|\\bHK\\b"
+
+# 不改 DNS。把 chatgpt/openai 放进 fake-ip-filter 后，国内污染解析会导致 App 无网络。
+# 只前置规则，保留塔台原规则。
+rules:
+  # 1. 中文 Siri / 来电筛选直连（AppleFlow）
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+
+  # 2. Apple 智能 PCC 与地区准入（AppleFlow + 实测补全域名）
+  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ls.apple.com,AI固定出口
+  - DOMAIN,api-siri-prod.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,smp-device-content.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,issuer.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ropes.apple.com,AI固定出口
+  - DOMAIN,mask-api.icloud.com,AI固定出口
+  - DOMAIN,mask-api.fe2.apple-dns.net,AI固定出口
+  - DOMAIN,mask.icloud.com,AI固定出口
+  - DOMAIN,mask-h2.icloud.com,AI固定出口
+  - DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,app.apple.com,AI固定出口
+  - DOMAIN,apple-relay.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.apple.com,AI固定出口
+  - DOMAIN,apple-relay.mask.apple-dns.net,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com,AI固定出口
+  - DOMAIN,apple-carry-relay.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net,AI固定出口
+  - DOMAIN-KEYWORD,apple-relay,AI固定出口
+  - DOMAIN-SUFFIX,cp4.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,acsegateway.icloud.com,AI固定出口
+  - DOMAIN,gateway.icloud.com,AI固定出口
+  - DOMAIN,bag.itunes.apple.com,AI固定出口
+  - DOMAIN,setup.icloud.com,AI固定出口
+  - DOMAIN,gsa.apple.com,AI固定出口
+
+  # 3. ChatGPT 域名仍走代理，但不再改 DNS。
+  - DOMAIN-SUFFIX,openai.com,AI固定出口
+  - DOMAIN-SUFFIX,chatgpt.com,AI固定出口
+  - DOMAIN-SUFFIX,oaistatic.com,AI固定出口
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI固定出口
+  - DOMAIN,lens.google.com,AI固定出口
+  - DOMAIN-SUFFIX,gemini.google.com,AI固定出口
+  - DOMAIN,gemini.gstatic.com,AI固定出口
+  - DOMAIN,generativelanguage.googleapis.com,AI固定出口
+  - DOMAIN,proactivebackend-pa.googleapis.com,AI固定出口
+  - DOMAIN,robinfrontend-pa.googleapis.com,AI固定出口
+  - DOMAIN,aistudio.google.com,AI固定出口
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,AI固定出口
+  - DOMAIN-SUFFIX,deepmind.google,AI固定出口
+  - DOMAIN-SUFFIX,anthropic.com,AI固定出口
+  - DOMAIN-SUFFIX,claude.ai,AI固定出口
+  - DOMAIN-SUFFIX,claude.com,AI固定出口
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI固定出口
+  - DOMAIN-SUFFIX,x.ai,AI固定出口
+  - DOMAIN-SUFFIX,grok.com,AI固定出口
