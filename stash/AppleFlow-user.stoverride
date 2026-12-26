@@ -9,7 +9,8 @@ proxy-groups: #!append
 
 # ChatGPT App 有证书固定，MitM 解密会导致 DigiCert 证书错误。
 http:
-  mitm: #!replace []
+  mitm: #!replace
+    - "mitm-disabled.invalid"
 
 dns:
   fake-ip-filter:
