@@ -40,6 +40,16 @@ dns:
     - "+.chatgpt.com"
     - "+.openai.com"
     - "+.oaistatic.com"
+    - "+.oaiusercontent.com"
+    - "+.oaistatsig.com"
+    - "+.statsig.com"
+    - "+.statsigapi.net"
+    - "featuregates.org"
+    - "featureassets.org"
+    - "prodregistryv2.org"
+    - "challenges.cloudflare.com"
+    - "+.sentry.io"
+    - "api.revenuecat.com"
 
 # 整表替换：塔台里 Apple DIRECT 规则曾压过普通前置覆写。
 rules: #!replace
@@ -91,6 +101,20 @@ rules: #!replace
   - DOMAIN-SUFFIX,chatgpt.livekit.cloud,AI固定出口
   - DOMAIN-SUFFIX,host.livekit.cloud,AI固定出口
   - DOMAIN-SUFFIX,turn.livekit.cloud,AI固定出口
+  # ChatGPT App 额外依赖（Siri 调 GPT 不一定走这些）
+  - DOMAIN-SUFFIX,statsig.com,AI固定出口
+  - DOMAIN-SUFFIX,statsigapi.net,AI固定出口
+  - DOMAIN,api.statsig.com,AI固定出口
+  - DOMAIN,featuregates.org,AI固定出口
+  - DOMAIN,featureassets.org,AI固定出口
+  - DOMAIN,prodregistryv2.org,AI固定出口
+  - DOMAIN,challenges.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,sentry.io,AI固定出口
+  - DOMAIN,api.revenuecat.com,AI固定出口
+  - DOMAIN-SUFFIX,intercom.io,AI固定出口
+  - DOMAIN-SUFFIX,intercomcdn.com,AI固定出口
+  - DOMAIN-KEYWORD,openai,AI固定出口
+  - DOMAIN-KEYWORD,chatgpt,AI固定出口
   - DOMAIN,lens.google.com,AI固定出口
   - DOMAIN-SUFFIX,gemini.google.com,AI固定出口
   - DOMAIN,gemini.gstatic.com,AI固定出口
