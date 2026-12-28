@@ -1,0 +1,64 @@
+# Clash Party YAML 覆写（基于 Kianuni/AppleFlow），不是完整订阅。
+# 与 AppleFlow.js 二选一。规则模式下手选「AI固定出口」。
+proxy-groups+:
+  - name: AI固定出口
+    type: select
+    include-all: true
+    exclude-filter: '(?i)港|🇭🇰|hong[\s._-]*kong|hk'
+
++rules:
+  # 中文 Siri / 来电筛选
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
+
+  # Apple 智能、PCC、地区检查和中继
+  - DOMAIN,gspe1-ssl.ls.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ls.apple.com,AI固定出口
+  - DOMAIN,api-siri-prod.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,smp-device-content.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,issuer.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,ropes.apple.com,AI固定出口
+  - DOMAIN,mask-api.icloud.com,AI固定出口
+  - DOMAIN,mask-api.fe2.apple-dns.net,AI固定出口
+  - DOMAIN,mask.icloud.com,AI固定出口
+  - DOMAIN,mask-h2.icloud.com,AI固定出口
+  - DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,app.apple.com,AI固定出口
+  - DOMAIN,apple-relay.apple.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.apple.com,AI固定出口
+  - DOMAIN,apple-relay.mask.apple-dns.net,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.cloudflare.com,AI固定出口
+  - DOMAIN,apple-carry-relay.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.fastly-edge.com,AI固定出口
+  - DOMAIN-SUFFIX,apple-relay.akamaized.net,AI固定出口
+  - DOMAIN-KEYWORD,apple-relay,AI固定出口
+  - DOMAIN-SUFFIX,cp4.cloudflare.com,AI固定出口
+  - DOMAIN-SUFFIX,acsegateway.icloud.com,AI固定出口
+  - DOMAIN,gateway.icloud.com,AI固定出口
+  - DOMAIN,bag.itunes.apple.com,AI固定出口
+  - DOMAIN,setup.icloud.com,AI固定出口
+  - DOMAIN,gsa.apple.com,AI固定出口
+
+  # ChatGPT 和其他 AI 服务
+  - DOMAIN-SUFFIX,openai.com,AI固定出口
+  - DOMAIN-SUFFIX,chatgpt.com,AI固定出口
+  - DOMAIN-SUFFIX,oaistatic.com,AI固定出口
+  - DOMAIN-SUFFIX,oaiusercontent.com,AI固定出口
+  - DOMAIN,lens.google.com,AI固定出口
+  - DOMAIN-SUFFIX,gemini.google.com,AI固定出口
+  - DOMAIN,gemini.gstatic.com,AI固定出口
+  - DOMAIN,generativelanguage.googleapis.com,AI固定出口
+  - DOMAIN,proactivebackend-pa.googleapis.com,AI固定出口
+  - DOMAIN,robinfrontend-pa.googleapis.com,AI固定出口
+  - DOMAIN,aistudio.google.com,AI固定出口
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,AI固定出口
+  - DOMAIN-SUFFIX,deepmind.google,AI固定出口
+  - DOMAIN-SUFFIX,anthropic.com,AI固定出口
+  - DOMAIN-SUFFIX,claude.ai,AI固定出口
+  - DOMAIN-SUFFIX,claude.com,AI固定出口
+  - DOMAIN-SUFFIX,claudeusercontent.com,AI固定出口
+  - DOMAIN-SUFFIX,x.ai,AI固定出口
+  - DOMAIN-SUFFIX,grok.com,AI固定出口
